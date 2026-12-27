@@ -40,8 +40,10 @@ def eda(db_path: str = DB_PATH) -> None:
                             xytext=(0, 8), ha="center", fontsize=8)
             ax.set(title="Average PM2.5 by hour of day", xlabel="Hour (local time)",
                    ylabel=f"PM2.5 ({TARGET_UNITS})", xticks=range(0, 24, 2))
+            # keep the legend outside so it does not cover the lines
+            sns.move_legend(ax, "upper left", bbox_to_anchor=(1.01, 1))
             fig.tight_layout()
-            fig.savefig(peak_png, dpi=150)
+            fig.savefig(peak_png, dpi=150, bbox_inches="tight")
             plt.close(fig)
 
         # correlation between pollutants, one heatmap per city
@@ -93,7 +95,7 @@ def eda(db_path: str = DB_PATH) -> None:
             ax.set(title="Highest average PM2.5 by location", xlabel=f"PM2.5 ({TARGET_UNITS})",
                    ylabel="")
             fig.tight_layout()
-            fig.savefig(loc_png, dpi=150)
+            fig.savefig(loc_png, dpi=150, bbox_inches="tight")
             plt.close(fig)
         log.info("Charts saved in %s", OUTPUT_DIR)
     finally:
