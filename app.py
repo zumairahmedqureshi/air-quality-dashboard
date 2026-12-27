@@ -49,7 +49,7 @@ def db_version() -> float | None:
 
 @st.cache_data(show_spinner=False)
 def load_data(version: float) -> pd.DataFrame:
-    # version is the file modified time, so the cache resets when the db changes
+   
     con = duckdb.connect(DB_PATH, read_only=True)
     try:
         return con.execute(RECENT_SQL).df()
