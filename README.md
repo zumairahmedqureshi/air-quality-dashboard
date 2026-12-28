@@ -9,7 +9,7 @@ Cities: Lahore, Karachi, Islamabad, Delhi, Mumbai, Bangkok, London, Paris, New Y
 ## Pipeline
 
 ```
-OpenAQ API -> extract -> validate (pydantic) -> transform (pandas) -> load (duckdb) -> charts
+OpenAQ API -> extract -> validate (pydantic) -> transform (pandas) -> load (duckdb + csv) -> charts
 ```
 
 | File | What it does |
@@ -17,13 +17,13 @@ OpenAQ API -> extract -> validate (pydantic) -> transform (pandas) -> load (duck
 | `pipeline.py` | Runs the whole pipeline |
 | `app.py` | Streamlit dashboard |
 | `aq/config.py` | Cities, paths and settings |
-| `aq/api_key.py` | Reads the API key and hides it in logs |
+| `aq/api_key.py` | Reads the API key from `.env` and hides it in logs |
 | `aq/client.py` | OpenAQ API client (retries, rate limit) |
 | `aq/extract.py` | Finds stations and downloads measurements |
 | `aq/models.py` | Pydantic models for one measurement |
 | `aq/validate.py` | Checks records, saves rejected ones |
 | `aq/transform.py` | Converts units to µg/m³, hourly averages |
-| `aq/load.py` | Saves data into `air_quality.db` |
+| `aq/load.py` | Saves data into `air_quality.db` and `output/measurements.csv` |
 | `aq/eda.py` | Draws the charts in `output/` |
 
 ## Dashboard
@@ -64,11 +64,13 @@ whole city or a long-term trend.
 
 1. Install Python 3.11 or newer.
 2. Get a free API key at [explore.openaq.org](https://explore.openaq.org).
-3. Create `.streamlit/secrets.toml`:
+3. Copy `.env.example` to `.env` and put your key in it:
 
-   ```toml
-   OPENAQ_API_KEY = "your_key"
    ```
+   OPENAQ_API_KEY=your_key
+   ```
+
+   `.env` is in `.gitignore`, so the key is not uploaded to GitHub.
 
 4. Install and run:
 
