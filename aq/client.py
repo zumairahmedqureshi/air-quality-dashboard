@@ -28,7 +28,7 @@ class OpenAQClient:
     def __init__(self, api_key: str):
         api_key = (api_key or "").strip()
         if not api_key:
-            raise AuthError("API key not found. Add it to .streamlit/secrets.toml.")
+            raise AuthError("API key not found. Add OPENAQ_API_KEY to .env.")
         _SECRETS.add(api_key)
         self.session = requests.Session()
         self.session.headers.update({"X-API-Key": api_key, "Accept": "application/json"})

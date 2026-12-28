@@ -4,7 +4,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from aq.config import DB_PATH, log
+from aq.config import CSV_PATH, DB_PATH, log
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS measurements (
@@ -49,3 +49,23 @@ def load(df: pd.DataFrame, db_path: str = DB_PATH) -> int:
         return after - before
     finally:
         con.close()
+
+
+def export_csv(db_path: str = DB_PATH, csv_path: Path = CSV_PATH) -> int:
+    """Write the whole table to a CSV file. Returns the number of rows.
+
+    The file is written again on every run (not appended), and the table has one row
+    per sensor and hour, so running the pipeline twice adds no duplicate rows.
+    """
+    if not Path(db_path).exists():
+        log.warning("No database yet, CSV not written.")
+        return 0
+    con = duckdb.connect(db_path, read_only=True)
+    try:
+        df = con.execute("SELECT * FROM measurements ORDER BY city, sensor_id, ts_utc").df()
+    finally:
+        con.close()
+    Path(csv_path).parent.mkdir(exist_ok=True)
+    df.to_csv(csv_path, index=False, encoding="utf-8")
+    log.info("Saved %d rows to %s", len(df), Path(csv_path).name)
+    return len(df)

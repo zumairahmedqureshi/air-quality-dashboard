@@ -6,7 +6,9 @@ BASE_URL = "https://api.openaq.org/v3"
 BASE_DIR = Path(__file__).resolve().parent.parent
 DB_PATH = str(BASE_DIR / "air_quality.db")
 OUTPUT_DIR = BASE_DIR / "output"
+CSV_PATH = OUTPUT_DIR / "measurements.csv"
 REJECTED_PATH = OUTPUT_DIR / "rejected_records.jsonl"
+ENV_PATH = BASE_DIR / ".env"
 SECRETS_PATH = BASE_DIR / ".streamlit" / "secrets.toml"
 
 POLLUTANTS = {"pm25", "pm10", "no2", "o3"}

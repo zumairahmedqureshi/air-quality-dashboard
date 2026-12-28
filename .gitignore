@@ -1,4 +1,5 @@
 # api key, never commit
+.env
 .streamlit/secrets.toml
 
 # python

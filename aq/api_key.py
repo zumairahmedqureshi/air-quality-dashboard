@@ -1,8 +1,10 @@
 import logging
-import os
 import tomllib
 
-from aq.config import SECRETS_PATH
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from aq.config import ENV_PATH, SECRETS_PATH
 
 _SECRETS: set[str] = set()
 
@@ -27,13 +29,20 @@ for _handler in logging.getLogger().handlers:
     _handler.addFilter(_RedactKeyFilter())
 
 
+class Settings(BaseSettings):
+    # OPENAQ_API_KEY is read from the environment first, then from .env
+    model_config = SettingsConfigDict(env_file=ENV_PATH, env_file_encoding="utf-8", extra="ignore")
+
+    openaq_api_key: SecretStr = SecretStr("")
+
+
 def env_api_key() -> str:
-    """Read the key from .streamlit/secrets.toml, or from the environment."""
+    """Read the key from .env (pydantic-settings), or from .streamlit/secrets.toml."""
+    key = Settings().openaq_api_key.get_secret_value().strip()
+    if key:
+        return key
     try:
         with open(SECRETS_PATH, "rb") as f:
-            key = str(tomllib.load(f).get("OPENAQ_API_KEY", "")).strip()
-        if key:
-            return key
+            return str(tomllib.load(f).get("OPENAQ_API_KEY", "")).strip()
     except (OSError, tomllib.TOMLDecodeError):
-        pass
-    return os.getenv("OPENAQ_API_KEY", "").strip()
+        return ""

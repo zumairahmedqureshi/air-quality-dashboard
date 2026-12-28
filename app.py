@@ -102,7 +102,7 @@ if not api_key:
     except Exception:
         api_key = ""
 if not api_key:
-    st.sidebar.warning("API key not found. Add OPENAQ_API_KEY to .streamlit/secrets.toml.")
+    st.sidebar.warning("API key not found. Add OPENAQ_API_KEY to .env.")
 
 fetch_cities = st.sidebar.multiselect("Cities to fetch", list(CITIES), default=list(CITIES))
 st.sidebar.caption(f"Fetches the last {DEFAULT_HOURS} hours.")
