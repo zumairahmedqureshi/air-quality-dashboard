@@ -33,6 +33,33 @@ OpenAQ API -> extract -> validate (pydantic) -> transform (pandas) -> load (duck
 - Average by hour of day, correlation between pollutants, top stations
 - Raw data table with CSV download
 
+## Results
+
+Last 48 hours of data in the repository (25 to 27 December 2026, UTC): 2,562 hourly
+readings from 47 stations. The full database has 16,671 rows.
+
+| City | Average PM2.5 (µg/m³) | Highest hour (µg/m³) | Stations |
+|---|---|---|---|
+| Lahore | 248.1 | 612.0 | 5 |
+| Delhi | 187.3 | 267.0 | 5 |
+| Mumbai | 70.9 | 158.0 | 5 |
+| Islamabad | 57.6 | 168.5 | 5 |
+| Karachi | 52.5 | 128.9 | 2 |
+| Bangkok | 26.6 | 44.3 | 5 |
+| Los Angeles | 13.8 | 84.3 | 3 |
+| New York | 4.7 | 11.3 | 4 |
+| London | 3.5 | 9.2 | 4 |
+| Paris | 2.7 | 43.2 | 5 |
+
+![Average PM2.5 by hour of day](output/pm25_peak_hours.png)
+
+![Stations with the highest average PM2.5](output/pm25_by_location.png)
+
+![Correlation between pollutants](output/pollutant_correlation.png)
+
+These numbers cover two days and at most 5 stations per city, so they do not describe a
+whole city or a long-term trend.
+
 ## Run locally
 
 1. Install Python 3.11 or newer.
